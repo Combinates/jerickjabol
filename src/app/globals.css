@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Twilight (default) ---------- */
+:root,
+:root[data-theme="dark"] {
+  --night: 19 12 36;
+  --dusk: 30 19 56;
+  --glass: 48 32 88;
+  --fg: 243 238 255;
+  --dim: 194 183 220;
+  --bloom: 244 170 208;
+  --spirit: 160 130 255;
+  --line: 196 170 255;
+  --on-bloom: 19 12 36;
+
+  --sky-1: 24 14 52;
+  --sky-2: 74 42 122;
+  --sky-3: 218 124 172;
+  --star: 255 240 255;
+  --star-a: 0.8;
+  --moon: 252 244 255;
+  --hill-far: 78 48 124;
+  --hill-mid: 46 29 86;
+  --hill-near: 22 14 44;
+  --torii: 30 16 54;
+  --branch: 24 14 42;
+  --petal-1: 244 170 208;
+  --petal-2: 255 214 232;
+  color-scheme: dark;
+}
+
+/* ---------- Lavender morning ---------- */
+:root[data-theme="light"] {
+  --night: 242 237 251;
+  --dusk: 231 223 246;
+  --glass: 255 255 255;
+  --fg: 30 22 51;
+  --dim: 88 78 117;
+  --bloom: 168 52 112;
+  --spirit: 98 62 220;
+  --line: 98 62 220;
+  --on-bloom: 255 255 255;
+
+  --sky-1: 206 197 241;
+  --sky-2: 233 215 245;
+  --sky-3: 255 228 238;
+  --star: 255 255 255;
+  --star-a: 0;
+  --moon: 255 255 255;
+  --hill-far: 198 182 233;
+  --hill-mid: 164 143 212;
+  --hill-near: 116 92 174;
+  --torii: 128 78 156;
+  --branch: 96 62 118;
+  --petal-1: 236 132 180;
+  --petal-2: 250 192 216;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--night));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply font-sans text-fg antialiased;
+    background:
+      radial-gradient(900px 600px at 10% 40%, rgb(var(--spirit) / 0.1), transparent 60%),
+      radial-gradient(900px 600px at 95% 75%, rgb(var(--bloom) / 0.08), transparent 60%),
+      rgb(var(--night));
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-semibold tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--bloom));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgb(var(--bloom) / 0.3);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-line/20 bg-glass/50 backdrop-blur-xl;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-bloom text-onbloom hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn glass text-fg hover:bg-glass/80 hover:border-line/50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line/25 bg-glass/40 px-4 py-3 text-sm text-fg placeholder:text-dim/70 transition-colors focus:border-bloom/70 focus:outline-none;
+  }
+}
+
+/* Hero scene: layers drift slightly with the pointer (--px/--py are -1..1, set from Hero.tsx) */
+.scene-layer {
+  transform: translate3d(calc(var(--px, 0) * var(--depth, 0) * -1px), calc(var(--py, 0) * var(--depth, 0) * -0.6px), 0) scale(1.06);
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+/* Ambient petals */
+.petal {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  animation: petal-fall linear infinite;
+  opacity: 0;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-5vw, 50vh, 0) rotate(170deg);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-12vw, 108vh, 0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    display: none;
+  }
+  .scene-layer {
+    transform: scale(1.06);
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   LIQUID GLASS NAVIGATION
+   EDIT: Tune blur, transparency, border, and shadow here without changing layout.
+   The original Spirit Blossom background, scene illustrations, and falling petals
+   remain intact.
+   ========================================================================== */
+.liquid-nav {
+  padding: 5px;
+  border: 1px solid rgb(255 255 255 / 0.23);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(var(--glass) / 0.30) 48%, rgb(255 255 255 / 0.07));
+  box-shadow: 0 18px 55px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  isolation: isolate;
+}
+.liquid-nav::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 21px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.12), transparent 42%, rgb(var(--spirit) / 0.09));
+  pointer-events: none;
+}
+.liquid-nav-active {
+  color: rgb(var(--fg));
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.22), rgb(var(--spirit) / 0.22));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.30), 0 4px 18px rgb(0 0 0 / 0.12);
+}
+.liquid-nav-shine {
+  position: absolute;
+  top: 11px;
+  right: 8px;
+  left: auto;
+  width: 2px;
+  height: 28px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.35);
+  filter: blur(1px);
+  pointer-events: none;
+}
+.liquid-mobile-nav {
+  padding: 7px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.17), rgb(var(--glass) / 0.48));
+  box-shadow: 0 12px 38px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-nav, .liquid-mobile-nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+
+/* EDIT: Right-side glass dock — tune these values to change its compact feel. */
+@media (min-width: 768px) {
+  .liquid-nav { padding: 5px; border-radius: 23px; }
+  .liquid-nav::before { border-radius: 21px; }
+  .liquid-nav-shine { right: 8px; left: auto; }
+}
