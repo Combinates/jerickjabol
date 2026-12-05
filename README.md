@@ -1,7 +1,6 @@
-# Jerick Jabol — Spirit Blossom Portfolio
+# Jerick Jabol — Spirit Blossom inspired portfolio
 
-A personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion. This update preserves the existing Spirit Blossom background scene, decorative illustrations, falling petals, and theme styling. The desktop navigation is a compact fixed liquid-glass dock on the right; mobile uses a six-item bottom dock.
-
+A personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion. 
 ## Run locally
 
 Requires Node.js 18.17 or newer.
@@ -23,13 +22,7 @@ Open http://localhost:3000. For a production build, run `npm run build`.
 - `src/components/ResumeViewer.tsx` — resume viewer actions.
 - `src/app/globals.css` — theme colors, falling petals, background styling, and glass effects.
 
-## Replace your profile photo
 
-Replace `public/images/jerick-jabol.webp` with your updated portrait (keep the same filename), or change `avatar` in `src/data/site.ts` to the new path.
-
-## Add project screenshots
-
-Put screenshots in `public/images/projects/`, then add their paths to the matching project's `images` array in `src/data/projects.ts`. The first image in `images` is shown in the project detail gallery; `image` is used as the card cover.
 
 ## Update your resume
 
